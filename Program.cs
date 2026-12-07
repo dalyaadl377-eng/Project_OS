@@ -63,7 +63,7 @@ namespace Project_OS
                     break;
 
                 case 2:
-                    Console.WriteLine("\nSJF is not connected yet.");
+                    result = SJF.Run(processes);
                     break;
 
                 case 3:

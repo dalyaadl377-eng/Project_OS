@@ -73,7 +73,7 @@ namespace Project_OS
                 case 4:
                     Console.Write("Enter Time Quantum: ");
                     int quantum = int.Parse(Console.ReadLine());
-                    result = RoundRobin.Run(processes , 2);
+                    result = RoundRobin.Run(processes , quantum);
                     break;
 
                 default:

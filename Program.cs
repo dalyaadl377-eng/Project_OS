@@ -67,11 +67,13 @@ namespace Project_OS
                     break;
 
                 case 3:
-                    Console.WriteLine("\nPriority is not connected yet.");
+                    result = PriorityNonPreemptive.Run(processes);
                     break;
 
                 case 4:
-                    Console.WriteLine("\nRound Robin is not connected yet.");
+                    Console.Write("Enter Time Quantum: ");
+                    int quantum = int.Parse(Console.ReadLine());
+                    result = RoundRobin.Run(processes , 2);
                     break;
 
                 default:

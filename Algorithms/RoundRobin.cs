@@ -8,8 +8,142 @@ namespace Project_OS.Algorithms
     {
         public static SchedulingResult Run(List<Process> processes, int timeQuantum)
         {
+            if (processes == null)
+                throw new ArgumentNullException(nameof(processes));
 
-            return null;
+            if (timeQuantum <= 0)
+                throw new ArgumentException(
+                    "Time Quantum must be greater than zero!");
+
+            List<GanttSegment> ganttChart =
+                new List<GanttSegment>();
+
+            if (processes.Count == 0)
+            {
+                return new SchedulingResult(
+                    processes, ganttChart, 0, 0, 0);
+            }
+
+            List<Process> orderedProcesses = processes
+                .OrderBy(p => p.ArrivalTime)
+                .ToList();
+
+            
+            int[] remainingBurst = orderedProcesses
+                .Select(p => p.BurstTime)
+                .ToArray();
+
+            Queue<int> readyQueue = new Queue<int>();
+
+            int currentTime = 0;
+            int nextProcess = 0;
+            int completedProcesses = 0;
+            int totalBurstTime = 0;
+
+            foreach (Process p in orderedProcesses)
+            {
+                totalBurstTime += p.BurstTime;
+            }
+
+            
+            while (completedProcesses < orderedProcesses.Count)
+            {
+                while (nextProcess < orderedProcesses.Count &&
+                       orderedProcesses[nextProcess].ArrivalTime <= currentTime)
+                {
+                    readyQueue.Enqueue(nextProcess);
+                    nextProcess++;
+                }
+
+                if (readyQueue.Count == 0)
+                {
+                    int nextArrival =
+                        orderedProcesses[nextProcess].ArrivalTime;
+
+                    ganttChart.Add(new GanttSegment(
+                        "Idle", currentTime, nextArrival));
+
+                    currentTime = nextArrival;
+                    continue;
+                }
+
+                int index = readyQueue.Dequeue();
+
+                Process currentProcess = orderedProcesses[index];
+
+                int executionTime = Math.Min(
+                    timeQuantum, remainingBurst[index]);
+
+                int startTime = currentTime;
+                int endTime = currentTime + executionTime;
+
+                ganttChart.Add(new GanttSegment(
+                    currentProcess.ProcessID,
+                    startTime,
+                    endTime));
+
+                currentTime = endTime;
+                remainingBurst[index] -= executionTime;
+
+                
+                while (nextProcess < orderedProcesses.Count &&
+                       orderedProcesses[nextProcess].ArrivalTime <= currentTime)
+                {
+                    readyQueue.Enqueue(nextProcess);
+                    nextProcess++;
+                }
+
+              
+                if (remainingBurst[index] == 0)
+                {
+                    currentProcess.CompletionTime = currentTime;
+
+                    currentProcess.TurnaroundTime =
+                        currentProcess.CompletionTime -
+                        currentProcess.ArrivalTime;
+
+                    currentProcess.WaitingTime =
+                        currentProcess.TurnaroundTime -
+                        currentProcess.BurstTime;
+
+                    completedProcesses++;
+                }
+                else
+                {
+                    
+                    readyQueue.Enqueue(index);
+                }
+            }
+
+           
+            double totalTurnaroundTime = 0;
+            double totalWaitingTime = 0;
+
+            foreach (Process p in orderedProcesses)
+            {
+                totalTurnaroundTime += p.TurnaroundTime;
+                totalWaitingTime += p.WaitingTime;
+            }
+
+            double averageTurnaroundTime =
+                totalTurnaroundTime / orderedProcesses.Count;
+
+            double averageWaitingTime =
+                totalWaitingTime / orderedProcesses.Count;
+
+            
+            double cpuUtilization =
+                currentTime > 0
+                ? (double)totalBurstTime / currentTime * 100
+                : 0;
+
+            return new SchedulingResult(
+                processes,
+                ganttChart,
+                averageTurnaroundTime,
+                averageWaitingTime,
+                cpuUtilization);
         }
+
     }
 }

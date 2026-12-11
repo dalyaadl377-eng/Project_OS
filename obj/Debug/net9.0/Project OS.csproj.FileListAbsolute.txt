@@ -13,3 +13,19 @@ C:\Users\gh\source\repos\Project OS\Project OS\obj\Debug\net9.0\refint\Project O
 C:\Users\gh\source\repos\Project OS\Project OS\obj\Debug\net9.0\Project OS.pdb
 C:\Users\gh\source\repos\Project OS\Project OS\obj\Debug\net9.0\Project OS.genruntimeconfig.cache
 C:\Users\gh\source\repos\Project OS\Project OS\obj\Debug\net9.0\ref\Project OS.dll
+C:\Users\gh\Desktop\dal\Project_OS\obj\Debug\net9.0\Project OS.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gh\Desktop\dal\Project_OS\obj\Debug\net9.0\Project OS.AssemblyInfoInputs.cache
+C:\Users\gh\Desktop\dal\Project_OS\obj\Debug\net9.0\Project OS.AssemblyInfo.cs
+C:\Users\gh\Desktop\dal\Project_OS\obj\Debug\net9.0\Project OS.csproj.CoreCompileInputs.cache
+C:\Users\gh\Desktop\dal\Project_OS\obj\Debug\net9.0\Project OS.sourcelink.json
+C:\Users\gh\Desktop\dal\Project_OS\obj\Debug\net9.0\Project OS.dll
+C:\Users\gh\Desktop\dal\Project_OS\obj\Debug\net9.0\refint\Project OS.dll
+C:\Users\gh\Desktop\dal\Project_OS\obj\Debug\net9.0\Project OS.pdb
+C:\Users\gh\Desktop\dal\Project_OS\bin\Debug\net9.0\Project OS.exe
+C:\Users\gh\Desktop\dal\Project_OS\bin\Debug\net9.0\Project OS.dll.config
+C:\Users\gh\Desktop\dal\Project_OS\bin\Debug\net9.0\Project OS.deps.json
+C:\Users\gh\Desktop\dal\Project_OS\bin\Debug\net9.0\Project OS.runtimeconfig.json
+C:\Users\gh\Desktop\dal\Project_OS\bin\Debug\net9.0\Project OS.dll
+C:\Users\gh\Desktop\dal\Project_OS\bin\Debug\net9.0\Project OS.pdb
+C:\Users\gh\Desktop\dal\Project_OS\obj\Debug\net9.0\Project OS.genruntimeconfig.cache
+C:\Users\gh\Desktop\dal\Project_OS\obj\Debug\net9.0\ref\Project OS.dll
